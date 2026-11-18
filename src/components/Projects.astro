@@ -1,36 +1,58 @@
 ---
 const projects = [
   {
-    title: "CI/CD Pipeline Lab",
-    status: "Coming Soon",
+    title: "Face Mask Detection for Edge AI",
+    category: "Computer Vision",
     description:
-      "End-to-end CI/CD pipeline using GitHub Actions, Docker, and automated testing — built and documented from scratch.",
-    icon: "⚙",
-    tags: ["GitHub Actions", "Docker", "CI/CD"],
+      "Fine-tuned YOLO11n to detect correct, incorrect, or missing face masks (853 images, 3 classes). Tuned classification loss weight for class imbalance — minority-class mAP50 rose from 0.549 to 0.611 — and exported to TensorFlow Lite with INT8 quantization (5.3 MB → 3.0 MB).",
+    icon: "🧠",
+    tags: ["Python", "YOLO11", "PyTorch", "TFLite"],
+    url: "https://github.com/kelvinfff/processoseletivoIA/tree/main/projetos/3-deteccao-mascaras",
   },
   {
-    title: "Kubernetes Cluster Playground",
-    status: "Coming Soon",
+    title: "Banco de Resíduos",
+    category: "Full-Stack MVP",
     description:
-      "Local Kubernetes cluster with monitoring, logging, and auto-scaling demonstrations using Minikube and Helm charts.",
-    icon: "☸",
-    tags: ["Kubernetes", "Helm", "Monitoring"],
+      "Marketplace connecting farmers and agro-industries in the São Francisco Valley to trade agricultural waste — map and distance search, offers and counter-offers, commission-based transactions, and ratings. Hardened API with Zod, JWT, Helmet, and rate limiting; full stack runs with Docker Compose.",
+    icon: "🌱",
+    tags: ["TypeScript", "Next.js", "Express", "Prisma", "PostgreSQL", "Docker"],
+    url: "https://github.com/kelvinfff/banco-de-residuos",
   },
   {
-    title: "Infrastructure as Code",
-    status: "Coming Soon",
+    title: "FennixOP",
+    category: "Production Management",
     description:
-      "Terraform configurations for provisioning cloud resources on AWS — reproducible, versioned, and documented.",
-    icon: "🏗",
-    tags: ["Terraform", "AWS", "IaC"],
+      "Production order management system with clients, products, per-size quantities, status tracking, and a delivery schedule. Includes authentication, a KPI dashboard, PDF generation, and integration tests covering the main flows.",
+    icon: "🏭",
+    tags: ["Python", "Django", "PostgreSQL", "WeasyPrint"],
+    url: "https://github.com/kelvinfff/fennixop",
   },
   {
-    title: "Automated Monitoring Stack",
-    status: "Coming Soon",
+    title: "Serverless Products API",
+    category: "Cloud & IaC",
     description:
-      "Prometheus + Grafana dashboard for real-time system metrics with alerting rules and incident response playbooks.",
-    icon: "📊",
-    tags: ["Prometheus", "Grafana", "Alerting"],
+      "Products API running on Cloudflare Workers backed by a D1 database, with the infrastructure provisioned through Terraform and the Worker tested with Vitest.",
+    icon: "☁",
+    tags: ["Cloudflare Workers", "D1", "Terraform", "Vitest"],
+    url: "https://github.com/kelvinfff/api-produtos-cloudflare",
+  },
+  {
+    title: "Fluid3D",
+    category: "Graphics",
+    description:
+      "Interactive 3D object manipulation in C++ built from scratch with SDL2 and OpenGL — hand-written vector, quaternion, and matrix math, raycast picking, an orbital camera, and damped motion for smooth controls.",
+    icon: "🧊",
+    tags: ["C++", "OpenGL", "SDL2", "GLSL"],
+    url: "https://github.com/kelvinfff/fluid3d",
+  },
+  {
+    title: "ScrollMarker",
+    category: "Browser Extension",
+    description:
+      "Minimalist Chrome extension that remembers and restores your scroll position on every page. Handles lazy-loaded content and SPAs, with no permissions beyond storage and zero tracking.",
+    icon: "🔖",
+    tags: ["JavaScript", "Chrome Extension"],
+    url: "https://github.com/kelvinfff/scroll-marker-extension",
   },
 ];
 ---
@@ -38,19 +60,27 @@ const projects = [
 <section id="projects" class="section">
   <div class="container">
     <p class="section-label">Projects</p>
-    <h2 class="section-title">Building in public</h2>
+    <h2 class="section-title">Things I've built</h2>
     <div class="project-grid">
       {
         projects.map((project) => (
-          <div class="project-card card">
-            <span class="project-icon">{project.icon}</span>
+          <a
+            class="project-card card"
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true">{project.icon}</span>
+              <span class="project-link">GitHub ↗</span>
+            </div>
             <h3 class="project-title">{project.title}</h3>
-            <span class="project-status">{project.status}</span>
+            <span class="project-status">{project.category}</span>
             <p class="project-desc">{project.description}</p>
             <div class="project-tags">
               {project.tags.map((tag) => <span class="tag">{tag}</span>)}
             </div>
-          </div>
+          </a>
         ))
       }
     </div>
@@ -67,12 +97,33 @@ const projects = [
   .project-card {
     display: flex;
     flex-direction: column;
-    cursor: default;
+    color: inherit;
+  }
+
+  .project-card:hover {
+    color: inherit;
+  }
+
+  .project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
   }
 
   .project-icon {
     font-size: 32px;
-    margin-bottom: 16px;
+  }
+
+  .project-link {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: color var(--transition);
+  }
+
+  .project-card:hover .project-link {
+    color: var(--accent);
   }
 
   .project-title {
