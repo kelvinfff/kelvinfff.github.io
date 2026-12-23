@@ -1,58 +1,152 @@
 ---
-const projects = [
+interface ProjectLink {
+  label: string;
+  url: string;
+  primary?: boolean;
+}
+
+interface Project {
+  title: string;
+  category: string;
+  description: string;
+  icon: string;
+  tags: string[];
+  links: ProjectLink[];
+}
+
+const projects: Project[] = [
   {
-    title: "Face Mask Detection for Edge AI",
-    category: "Computer Vision",
+    title: "InfraCode — Rollback Engine",
+    category: "DevOps · Orchestration",
     description:
-      "Fine-tuned YOLO11n to detect correct, incorrect, or missing face masks (853 images, 3 classes). Tuned classification loss weight for class imbalance — minority-class mAP50 rose from 0.549 to 0.611 — and exported to TensorFlow Lite with INT8 quantization (5.3 MB → 3.0 MB).",
-    icon: "🧠",
-    tags: ["Python", "YOLO11", "PyTorch", "TFLite"],
-    url: "https://github.com/kelvinfff/processoseletivoIA/tree/main/projetos/3-deteccao-mascaras",
+      "Contributor to Terabits' deployment and container orchestration platform. Built the rollback engine: an isolated Docker worker with image digest and label validation, CPU/memory/PID limits, healthchecked atomic proxy cutover, crash recovery, encrypted configs, and an idempotent REST API (20/20 tests passing).",
+    icon: "🔄",
+    tags: ["Node.js", "Docker", "Sequelize", "REST API"],
+    links: [
+      {
+        label: "PR #5 ↗",
+        url: "https://github.com/victorbrit1/infracode-deployment/pull/5",
+        primary: true,
+      },
+      {
+        label: "Repo ↗",
+        url: "https://github.com/victorbrit1/infracode-deployment",
+      },
+    ],
+  },
+  {
+    title: "Radar de Licitações",
+    category: "Data Pipeline · In Progress",
+    description:
+      "Assistant for Brazilian public procurement backed by open PNCP data, engineered like a production system. Features resumable checkpoints, idempotent upserts, exponential backoff on 429/5xx, quarantine for invalid records, and a PostgreSQL advisory lock for single-runner execution.",
+    icon: "📡",
+    tags: ["Python", "PostgreSQL", "pgvector", "Alembic", "Docker Compose"],
+    links: [
+      {
+        label: "GitHub ↗",
+        url: "https://github.com/kelvinfff/radar-licitacoes",
+      },
+    ],
   },
   {
     title: "Banco de Resíduos",
-    category: "Full-Stack MVP",
+    category: "Full-Stack & Docker",
     description:
-      "Marketplace connecting farmers and agro-industries in the São Francisco Valley to trade agricultural waste — map and distance search, offers and counter-offers, commission-based transactions, and ratings. Hardened API with Zod, JWT, Helmet, and rate limiting; full stack runs with Docker Compose.",
+      "Marketplace connecting farmers and agro-industries in the São Francisco Valley to trade agricultural waste — map and distance search, offers, and ratings. Built the database and infrastructure so a single docker compose up --build boots the API, web app, and PostgreSQL, applies migrations, and seeds demo data.",
     icon: "🌱",
     tags: ["TypeScript", "Next.js", "Express", "Prisma", "PostgreSQL", "Docker"],
-    url: "https://github.com/kelvinfff/banco-de-residuos",
-  },
-  {
-    title: "FennixOP",
-    category: "Production Management",
-    description:
-      "Production order management system with clients, products, per-size quantities, status tracking, and a delivery schedule. Includes authentication, a KPI dashboard, PDF generation, and integration tests covering the main flows.",
-    icon: "🏭",
-    tags: ["Python", "Django", "PostgreSQL", "WeasyPrint"],
-    url: "https://github.com/kelvinfff/fennixop",
+    links: [
+      {
+        label: "Live Demo ↗",
+        url: "https://banco-de-residuos.vercel.app",
+        primary: true,
+      },
+      {
+        label: "GitHub ↗",
+        url: "https://github.com/kelvinfff/banco-de-residuos",
+      },
+    ],
   },
   {
     title: "Serverless Products API",
     category: "Cloud & IaC",
     description:
-      "Products API running on Cloudflare Workers backed by a D1 database, with the infrastructure provisioned through Terraform and the Worker tested with Vitest.",
+      "Products API running on Cloudflare Workers backed by a Cloudflare D1 database, with infrastructure provisioned via Terraform and automated Worker tests written with Vitest.",
     icon: "☁",
     tags: ["Cloudflare Workers", "D1", "Terraform", "Vitest"],
-    url: "https://github.com/kelvinfff/api-produtos-cloudflare",
+    links: [
+      {
+        label: "GitHub ↗",
+        url: "https://github.com/kelvinfff/api-produtos-cloudflare",
+      },
+    ],
+  },
+  {
+    title: "FennixOP",
+    category: "Production Management",
+    description:
+      "Production order management system with clients, products, per-size quantities, status tracking, and a delivery schedule. Includes authentication, CPF/CNPJ validation, a KPI dashboard, PDF generation, and integration tests covering core flows.",
+    icon: "🏭",
+    tags: ["Python", "Django", "PostgreSQL", "WeasyPrint"],
+    links: [
+      {
+        label: "GitHub ↗",
+        url: "https://github.com/kelvinfff/fennixop",
+      },
+    ],
+  },
+  {
+    title: "Face Mask Detection for Edge AI",
+    category: "Edge AI · Computer Vision",
+    description:
+      "Fine-tuned YOLO11n to detect correct, incorrect, or missing face masks (853 images, 3 classes). Tuned classification loss weight for class imbalance — minority-class mAP50 rose from 0.549 to 0.611 — and exported to TensorFlow Lite with INT8 quantization (5.3 MB → 3.0 MB).",
+    icon: "🧠",
+    tags: ["Python", "YOLO11", "PyTorch", "TFLite"],
+    links: [
+      {
+        label: "GitHub ↗",
+        url: "https://github.com/kelvinfff/processoseletivoIA/tree/main/projetos/3-deteccao-mascaras",
+      },
+    ],
+  },
+];
+
+const labs = [
+  {
+    title: "Argo CD Multi-Env GitOps",
+    summary: "Kubernetes manifests split across dev, homolog, and prod for GitOps sync.",
+    tag: "Kubernetes · Argo CD",
+    url: "https://github.com/kelvinfff/projeto-argocd",
+  },
+  {
+    title: "Helm Chart — API Produtos",
+    summary: "Containerized Python API packaged with a Helm chart (Deployment, Ingress, HPA).",
+    tag: "Helm · Docker",
+    url: "https://github.com/kelvinfff/api-produtos",
+  },
+  {
+    title: "GHCR Container Publishing",
+    summary: "Flask app containerized and published with versioned tags to ghcr.io.",
+    tag: "Docker · GHCR",
+    url: "https://github.com/kelvinfff/pratica-ghcr",
   },
   {
     title: "Fluid3D",
-    category: "Graphics",
-    description:
-      "Interactive 3D object manipulation in C++ built from scratch with SDL2 and OpenGL — hand-written vector, quaternion, and matrix math, raycast picking, an orbital camera, and damped motion for smooth controls.",
-    icon: "🧊",
-    tags: ["C++", "OpenGL", "SDL2", "GLSL"],
+    summary: "Interactive 3D manipulation in C++/OpenGL with custom quaternion math and picking.",
+    tag: "C++ · OpenGL",
     url: "https://github.com/kelvinfff/fluid3d",
   },
   {
     title: "ScrollMarker",
-    category: "Browser Extension",
-    description:
-      "Minimalist Chrome extension that remembers and restores your scroll position on every page. Handles lazy-loaded content and SPAs, with no permissions beyond storage and zero tracking.",
-    icon: "🔖",
-    tags: ["JavaScript", "Chrome Extension"],
+    summary: "Zero-tracking Chrome extension that restores scroll position across SPAs.",
+    tag: "JavaScript · Extension",
     url: "https://github.com/kelvinfff/scroll-marker-extension",
+  },
+  {
+    title: "Edge AI Agro",
+    summary: "Local Edge AI demo for smart agricultural irrigation without cloud dependency.",
+    tag: "Python · Edge AI",
+    url: "https://github.com/kelvinfff/edge-ai-agro",
   },
 ];
 ---
@@ -64,15 +158,21 @@ const projects = [
     <div class="project-grid">
       {
         projects.map((project) => (
-          <a
-            class="project-card card"
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <article class="project-card card">
             <div class="project-top">
               <span class="project-icon" aria-hidden="true">{project.icon}</span>
-              <span class="project-link">GitHub ↗</span>
+              <div class="project-links">
+                {project.links.map((link) => (
+                  <a
+                    class={`project-link ${link.primary ? "primary" : ""}`}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
             </div>
             <h3 class="project-title">{project.title}</h3>
             <span class="project-status">{project.category}</span>
@@ -80,9 +180,42 @@ const projects = [
             <div class="project-tags">
               {project.tags.map((tag) => <span class="tag">{tag}</span>)}
             </div>
-          </a>
+          </article>
         ))
       }
+    </div>
+
+    <div class="labs-block">
+      <div class="labs-header">
+        <h3 class="labs-title">DevOps Labs &amp; Other Repositories</h3>
+        <a
+          class="labs-all"
+          href="https://github.com/kelvinfff?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          All repositories ↗
+        </a>
+      </div>
+      <div class="labs-grid">
+        {
+          labs.map((lab) => (
+            <a
+              class="lab-item"
+              href={lab.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="lab-top">
+                <span class="lab-name">{lab.title}</span>
+                <span class="lab-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="lab-summary">{lab.summary}</p>
+              <span class="lab-tag">{lab.tag}</span>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
@@ -97,22 +230,27 @@ const projects = [
   .project-card {
     display: flex;
     flex-direction: column;
-    color: inherit;
-  }
-
-  .project-card:hover {
-    color: inherit;
   }
 
   .project-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    gap: 12px;
     margin-bottom: 16px;
   }
 
   .project-icon {
     font-size: 32px;
+    line-height: 1;
+  }
+
+  .project-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 
   .project-link {
@@ -122,8 +260,16 @@ const projects = [
     transition: color var(--transition);
   }
 
-  .project-card:hover .project-link {
+  .project-link:hover {
     color: var(--accent);
+  }
+
+  .project-link.primary {
+    color: var(--accent);
+  }
+
+  .project-link.primary:hover {
+    color: #60a5fa;
   }
 
   .project-title {
@@ -155,9 +301,106 @@ const projects = [
     gap: 8px;
   }
 
+  .labs-block {
+    margin-top: 48px;
+  }
+
+  .labs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .labs-title {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .labs-all {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .labs-all:hover {
+    color: var(--accent);
+  }
+
+  .labs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .lab-item {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: inherit;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+
+  .lab-item:hover {
+    color: inherit;
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .lab-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .lab-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .lab-arrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: color var(--transition);
+  }
+
+  .lab-item:hover .lab-arrow {
+    color: var(--accent);
+  }
+
+  .lab-summary {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin-bottom: 10px;
+    flex: 1;
+  }
+
+  .lab-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
   @media (max-width: 768px) {
-    .project-grid {
+    .project-grid,
+    .labs-grid {
       grid-template-columns: 1fr;
+    }
+    .labs-header {
+      flex-direction: column;
+      gap: 6px;
     }
   }
 </style>

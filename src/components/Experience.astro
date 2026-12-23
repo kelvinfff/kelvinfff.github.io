@@ -25,6 +25,23 @@ const experiences = [
     tags: ["Python", "JavaScript", "Git", "Vercel"],
   },
 ];
+
+const education = [
+  {
+    title: "B.S. in Computer Science",
+    institution: "Faculdade de Petrolina (FACAPE)",
+    period: "Feb 2024 — Dec 2027 (Expected)",
+    details:
+      "Focus on software engineering, algorithms, databases, and applied AI. Published papers at III MIEPE (2025) on AI in small/medium-scale agriculture and I COPEF (2025) on Power BI in agricultural modernization.",
+  },
+  {
+    title: "DevOps Program",
+    institution: "Aponti / Programa FAP",
+    period: "In Progress",
+    details:
+      "Hands-on specialization covering Docker, Kubernetes, Helm, Argo CD, CI/CD pipelines, Terraform, and Ansible.",
+  },
+];
 ---
 
 <section id="experience" class="section">
@@ -49,6 +66,26 @@ const experiences = [
           </div>
         ))
       }
+    </div>
+
+    <div class="edu-block">
+      <h3 class="edu-heading">Education &amp; Training</h3>
+      <div class="edu-grid">
+        {
+          education.map((edu) => (
+            <div class="edu-card card">
+              <div class="exp-header">
+                <div>
+                  <h4 class="exp-title">{edu.title}</h4>
+                  <p class="exp-company">{edu.institution}</p>
+                </div>
+                <span class="exp-period">{edu.period}</span>
+              </div>
+              <p class="edu-desc">{edu.details}</p>
+            </div>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
@@ -129,12 +166,40 @@ const experiences = [
     gap: 8px;
   }
 
+  .edu-block {
+    margin-top: 48px;
+  }
+
+  .edu-heading {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .edu-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
   @media (max-width: 768px) {
     .experience-card {
       margin-left: 36px;
     }
     .exp-header {
       flex-direction: column;
+    }
+    .edu-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>
